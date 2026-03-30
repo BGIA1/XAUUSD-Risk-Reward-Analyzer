@@ -1,0 +1,18 @@
+# Entornos virtuales
+venv/
+env/
+.env
+
+# Archivos de datos pesados 
+data/raw/
+data/processed/
+
+# Archivos compilados de Python
+__pycache__/
+*.pyc
+
+# Archivos de Power BI locales temporales
+*.pbix.backup
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/

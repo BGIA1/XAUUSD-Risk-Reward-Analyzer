@@ -1,0 +1,27 @@
+-- 1. Total de Operaciones
+Total Trades = COUNTROWS('strategy_results')
+
+-- 2. Win Rate %
+Win Rate % = 
+VAR Wins = CALCULATE(COUNTROWS('strategy_results'), 'strategy_results'[Outcome] = "Win")
+VAR Total = COUNTROWS('strategy_results')
+RETURN DIVIDE(Wins, Total, 0)
+
+-- 3. Ganancia Neta
+Net Profit = SUM('strategy_results'[PnL])
+
+-- 4. Factor de Beneficio (Profit Factor)
+Profit Factor = 
+VAR GrossProfit = CALCULATE(SUM('strategy_results'[PnL]), 'strategy_results'[PnL] > 0)
+VAR GrossLoss = ABS(CALCULATE(SUM('strategy_results'[PnL]), 'strategy_results'[PnL] < 0))
+RETURN DIVIDE(GrossProfit, GrossLoss, 0)
+
+-- 5. Curva de Capital Acumulada (Equity Curve)
+Equity Curve = 
+CALCULATE(
+    [Net Profit],
+    FILTER(
+        ALLSELECTED('strategy_results'),
+        'strategy_results'[Entry_Date] <= MAX('strategy_results'[Entry_Date])
+    )
+)
